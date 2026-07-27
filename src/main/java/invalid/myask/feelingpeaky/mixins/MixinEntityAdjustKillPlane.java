@@ -19,7 +19,7 @@ public class MixinEntityAdjustKillPlane {
     @Shadow
     public World worldObj;
 
-    @Expression("?.? < -64.0D")
+    @Expression("?.? < -64.0")
     @ModifyExpressionValue(method = "onEntityUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean adjustKillPlane(boolean original) {
         return posY < ((IExpandedWorldOrProvider)worldObj).getKillPLaneY();
