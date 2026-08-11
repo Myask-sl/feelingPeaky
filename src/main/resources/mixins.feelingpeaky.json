@@ -19,6 +19,7 @@
     "MixinWorldProvider",
     "MixinWorldProviderHell",
     "MixinWorldProviderSurface",
+    "networkmanagement.MixinEntityPlayerMP_DescPacketRange",
     "networkmanagement.MixinPlayerManager$PlayerInstance_heightup",
     "networkmanagement.MixinS26PacketMapChunkBulk",
     "portals.MixinBlockPortal$Size_PermitNegativeY",

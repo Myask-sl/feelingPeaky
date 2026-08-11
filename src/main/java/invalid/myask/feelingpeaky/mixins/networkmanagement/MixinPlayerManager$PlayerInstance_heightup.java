@@ -79,8 +79,8 @@ public class MixinPlayerManager$PlayerInstance_heightup {
     @Expression("?[0] & 255")
     @ModifyExpressionValue(method = "sendChunkUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int reBit (int originalY) {
-        if ((feelingPeaky$extraBits[0] | 1) == 1) originalY += 256;
-        if ((feelingPeaky$extraBits[0] | 2) == 2) originalY -= 512;
+        if ((feelingPeaky$extraBits[0] & 1) == 1) originalY += 256;
+        if ((feelingPeaky$extraBits[0] & 2) == 2) originalY -= 512;
         return originalY;
     }
 
@@ -88,8 +88,8 @@ public class MixinPlayerManager$PlayerInstance_heightup {
     @Expression("?[i] & 255")
     @ModifyExpressionValue(method = "sendChunkUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int reBit2 (int originalY, @Local(type = int.class, name = "i") int i) {
-        if ((feelingPeaky$extraBits[i] | 1) == 1) originalY += 256;
-        if ((feelingPeaky$extraBits[i] | 2) == 2) originalY -= 512;
+        if ((feelingPeaky$extraBits[i] & 1) == 1) originalY += 256;
+        if ((feelingPeaky$extraBits[i] & 2) == 2) originalY -= 512;
         return originalY;
     }
 
