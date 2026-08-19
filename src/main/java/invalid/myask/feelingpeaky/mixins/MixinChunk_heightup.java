@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -200,5 +201,13 @@ public abstract class MixinChunk_heightup implements IExpandedChunk {
     @ModifyExpressionValue(method = "func_150811_f", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean noReallyGoBelow(boolean original, @Local(ordinal = 3) int y) {
         return y > getChunkMinY();
+    }
+
+    //client-only. seems not to matter (in single-player).
+    @ModifyArg(method = "fillChunk", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/chunk/storage/ExtendedBlockStorage;<init>(IZ)V"))
+    private int wrapY(int yBaseIn) {
+        if (yBaseIn >= ((getSubChunkCount() - getNegativeChunkCount()) << 4))
+            return yBaseIn - (getSubChunkCount() << 4);
+        else return yBaseIn;
     }
 }
