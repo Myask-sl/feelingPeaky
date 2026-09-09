@@ -223,10 +223,10 @@ public abstract class MixinWorld implements IExpandedWorldOrProvider {
         return  y <= getWorldMaxY();
     }
 
-    @Definition(id = "k", local = @Local(type = int.class, name = "k"))
+    @Definition(id = "k", local = @Local(type = int.class, ordinal = 2))
     @Expression("k > 0")
     @ModifyExpressionValue(method = "getTopSolidOrLiquidBlock", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private boolean anotherOverBottom (boolean old, @Local(name = "k") int k) {
+    private boolean anotherOverBottom (boolean old, @Local(ordinal = 2) int k) {
         return k > getWorldMinY();
     }
 

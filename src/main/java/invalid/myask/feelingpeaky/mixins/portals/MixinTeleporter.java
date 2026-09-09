@@ -20,10 +20,10 @@ public class MixinTeleporter {
     @Final
     private WorldServer worldServerInstance;
 
-    @Definition(id = "i2", local = @Local(type = int.class, name = "i2"))
+    @Definition(id = "i2", local = @Local(type = int.class, ordinal = 8))
     @Expression("i2 >= 0")
     @ModifyExpressionValue(method = "placeInExistingPortal", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private boolean portalProbeAboveBottom(boolean original, @Local(type = int.class, name = "i2") int y) {
+    private boolean portalProbeAboveBottom(boolean original, @Local(type = int.class, ordinal = 8) int y) {
         return y > ((IExpandedWorldOrProvider)worldServerInstance).getWorldMinY();
     }
 }

@@ -14,7 +14,7 @@ import invalid.myask.feelingpeaky.ducks.IExpandedWorldOrProvider;
 
 @Mixin(BlockPortal.class)
 public class MixinBlockPortal_PermitNegativeY {
-    @Definition(id = "l", local = @Local(type = int.class, name = "l"))
+    @Definition(id = "l", local = @Local(type = int.class, ordinal = 3))
     @Expression("l > 0")
     @ModifyExpressionValue(method = "updateTick", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean aboveWorldBottom (boolean original, World world, int x, int y) {

@@ -110,31 +110,31 @@ public abstract class MixinChunk_heightup implements IExpandedChunk {
     }
 
     @ModifyVariable(method = "getTopFilledSegment()I",
-        at = @At(value = "STORE"), name = "i")
+        at = @At(value = "STORE"), index = 1, require = 1)
     private int startAtTheTop(int old) {
         return getNegativeChunkCount();
     }
 
-    @Definition(id = "y", local = @Local(type = int.class, name = "l"))
+    @Definition(id = "y", local = @Local(type = int.class, ordinal = 3))
     @Expression("y > 0")
     @ModifyExpressionValue(method = {"generateHeightMap", "generateSkylightMap"},
     at = @At("MIXINEXTRAS:EXPRESSION"))
-    private boolean bottomOutWhere(boolean old, @Local (name = "l") int y) {
+    private boolean bottomOutWhere(boolean old, @Local (type = int.class, ordinal = 3) int y) {
         return y > getChunkMinY();
     }
 
-    @Definition(id = "y", local = @Local(type = int.class, name = "i1"))
+    @Definition(id = "y", local = @Local(type = int.class, ordinal = 4))
     @Expression("y > 0")
     @ModifyExpressionValue(method = {"generateSkylightMap", "relightBlock", "getPrecipitationHeight"},
         at = @At("MIXINEXTRAS:EXPRESSION"))
-    private boolean bottomOutWhereAgain(boolean old, @Local (name = "i1") int y) {
+    private boolean bottomOutWhereAgain(boolean old, @Local (ordinal = 4) int y) {
         return y > getChunkMinY();
     }
 
     @Expression("? & 255")
     @ModifyExpressionValue(method = "relightBlock",
         at = @At("MIXINEXTRAS:EXPRESSION"))
-    private int reClampY255(int old, int p_76615_1_, int p_76615_2_, int p_76615_3_) { //, @Local (name = "l") int y) {
+    private int reClampY255(int old, int p_76615_1_, int p_76615_2_, int p_76615_3_) { //, @Local (ordinal = 3) int y) {
         return MathHelper.clamp_int(heightMap[p_76615_3_ << 4 | p_76615_1_], getChunkMinY(), getChunkMaxY());
     }
 
@@ -196,7 +196,7 @@ public abstract class MixinChunk_heightup implements IExpandedChunk {
         return -30000;
     }
 
-    @Definition(id = "y", local = @Local(type = int.class, name = "l"))
+    @Definition(id = "y", local = @Local(type = int.class, ordinal = 3))
     @Expression("y > 0")
     @ModifyExpressionValue(method = "func_150811_f", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean noReallyGoBelow(boolean original, @Local(ordinal = 3) int y) {

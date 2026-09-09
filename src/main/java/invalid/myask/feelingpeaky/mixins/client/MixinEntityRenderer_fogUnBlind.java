@@ -15,7 +15,7 @@ import invalid.myask.feelingpeaky.ducks.IExpandedWorldOrProvider;
 
 @Mixin(EntityRenderer.class)
 public class MixinEntityRenderer_fogUnBlind {
-    @Definition(id = "d0", local = @Local(type = double.class, name = "d0"))
+    @Definition(id = "d0", local = @Local(type = double.class, ordinal = 0))
     @Expression("(? + (? - ?) * (double)?) * ?")
     @ModifyExpressionValue(method = "updateFogColor", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
     private double red0VoidFog (double original, float fracTicks, @Local EntityLivingBase cameraman) {

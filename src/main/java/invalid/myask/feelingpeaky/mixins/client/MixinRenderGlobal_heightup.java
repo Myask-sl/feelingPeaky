@@ -42,7 +42,7 @@ public class MixinRenderGlobal_heightup {
         return original.call(instance, x, MathHelper.floor_double(entity.posY), z);
     }
 
-    @Definition(id = "l2", local = @Local(name = "l2", type = int.class))
+    @Definition(id = "l2", local = @Local(ordinal = 11, type = int.class))
     @Expression("l2 * 16")
     @ModifyExpressionValue(method = "markRenderersForNewPosition", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int offsetDown(int original) {
