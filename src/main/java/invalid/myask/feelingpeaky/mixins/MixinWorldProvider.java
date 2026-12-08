@@ -26,7 +26,7 @@ public abstract class MixinWorldProvider implements IExpandedWorldOrProvider {
 
     @Override
     public int getWorldMaxY() {
-        return getHeight() - 1;
+        return getHeight() + getWorldMinY() - 1;
     }
 
     @Override

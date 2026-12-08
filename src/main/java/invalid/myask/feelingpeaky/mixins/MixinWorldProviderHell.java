@@ -17,7 +17,7 @@ public class MixinWorldProviderHell extends MixinWorldProvider {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void putHeight(CallbackInfo ci) {
-        CONST_HEIGHT = 16 * (getSubChunkCount() - getNegativeChunkCount());
+        CONST_HEIGHT = 16 * (getSubChunkCount());
     }
 
     @Override
