@@ -23,6 +23,8 @@
     "MixinWorldProvider",
     "MixinWorldProviderHell",
     "MixinWorldProviderSurface",
+    "networkmanagement.MixinC07Packet",
+    "networkmanagement.MixinC08Packet",
     "networkmanagement.MixinEntityPlayerMP_DescPacketRange",
     "networkmanagement.MixinPlayerManager$PlayerInstance_heightup",
     "networkmanagement.MixinS26PacketMapChunkBulk",

@@ -8,6 +8,8 @@ import net.minecraft.world.chunk.Chunk;
 
 import io.netty.buffer.ByteBuf;
 
+import invalid.myask.feelingpeaky.util.SecondYByteUtil;
+
 public class MultiBlockChangeMessage_S22b implements IMessage {
     private int chunkX, chunkZ;
     private short blockUpdateCount;
@@ -34,13 +36,7 @@ public class MultiBlockChangeMessage_S22b implements IMessage {
             xzs[i] = (byte) (packedPositions[i] >> 8);
             subX = (xzs[i] >> 4) & 0xF;
             subZ = xzs[i] & 0xF;
-            ys[i] = y = (short) ((packedPositions[i] & 0xFF) +
-                        switch (extraYbits[i]) {
-                            case 1 -> 256;
-                            case 2 -> -512;
-                            case 3 -> -256;
-                            default -> 0;
-                        });
+            ys[i] = y = (short) ((packedPositions[i] & 0xFF) + SecondYByteUtil.recoverSecond(extraYbits[i]));
             blockIDs[i] = (short) Block.getIdFromBlock(chunk.getBlock(subX, y, subZ));
             blockMetas[i] = (byte) chunk.getBlockMetadata(subX, y, subZ);
         }

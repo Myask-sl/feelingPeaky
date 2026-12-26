@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import invalid.myask.feelingpeaky.FeelingPeaky;
 import invalid.myask.feelingpeaky.network.MultiBlockChangeMessage_S22b;
+import invalid.myask.feelingpeaky.util.SecondYByteUtil;
 
 @Mixin(targets = "net.minecraft.server.management.PlayerManager$PlayerInstance")
 public class MixinPlayerManager$PlayerInstance_heightup {
@@ -51,16 +52,10 @@ public class MixinPlayerManager$PlayerInstance_heightup {
 
     @Inject(method = "flagChunkForUpdate", at = @At("HEAD"))
     private void outThereUpdate(int x, int y, int z, CallbackInfo ci) {
-        boolean outThere = false, negative = false;
-        if (y < 0 || y > 255) {
-            outThere = true;
-            negative = (y < 0);
-        }
         if (numberOfTilesToUpdate == feelingPeaky$extraBits.length) {
             feelingPeaky$extraBits = java.util.Arrays.copyOf(feelingPeaky$extraBits, feelingPeaky$extraBits.length << 1);
         }
-        byte result = (byte) ((outThere ? 1 : 0) | (negative ? 2 : 0));
-        feelingPeaky$extraBits[numberOfTilesToUpdate] = result;
+        feelingPeaky$extraBits[numberOfTilesToUpdate] = SecondYByteUtil.secondByte(y);
     }
 /*
     @Definition(id = "y", local = @Local(argsOnly = true, type = int.class, ordinal = 1))
@@ -79,18 +74,14 @@ public class MixinPlayerManager$PlayerInstance_heightup {
     @Expression("?[0] & 255")
     @ModifyExpressionValue(method = "sendChunkUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int reBit (int originalY) {
-        if ((feelingPeaky$extraBits[0] & 1) == 1) originalY += 256;
-        if ((feelingPeaky$extraBits[0] & 2) == 2) originalY -= 512;
-        return originalY;
+        return originalY + SecondYByteUtil.recoverSecond(feelingPeaky$extraBits[0]);
     }
 
     @Definition(id = "i", local = @Local(type = int.class, ordinal = 0))
     @Expression("?[i] & 255")
     @ModifyExpressionValue(method = "sendChunkUpdate", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int reBit2 (int originalY, @Local(type = int.class, ordinal = 0) int i) {
-        if ((feelingPeaky$extraBits[i] & 1) == 1) originalY += 256;
-        if ((feelingPeaky$extraBits[i] & 2) == 2) originalY -= 512;
-        return originalY;
+        return originalY + SecondYByteUtil.recoverSecond(feelingPeaky$extraBits[i]);
     }
 
     /**
